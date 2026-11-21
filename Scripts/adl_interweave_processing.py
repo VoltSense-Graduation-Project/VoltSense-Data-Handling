@@ -68,20 +68,8 @@ for task in tasks:
     print(f"Saved: {outputFile}")
 
 
-# %% Configuration
+    # %% Configuration
 dataPath = Path("../Data/adl_interweave/adl_interweave/interwoven files")
 outputPath = Path("../Adl-Interweave-Processed")
 
 outputPath.mkdir(parents=True, exist_ok=True)
-
-
-# %%
-for path in dataPath.glob("*.csv"):
-
-    with open(path, mode="r", newline="", encoding="utf-8") as file:
-        rows = list(csv.reader(file))
-
-    df = pd.DataFrame()
-
-        
-# %%
