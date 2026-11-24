@@ -1,0 +1,706 @@
+hh101_processed.csv
+label
+Other       61763
+Relaxing    46155
+Away        40924
+Hygiene     36792
+Kitchen     27466
+Sleeping     9665
+Working        93
+Name: count, dtype: int64
+
+hh102_processed.csv
+label
+Away        134465
+Other        63692
+Hygiene      34628
+Kitchen      30557
+Relaxing     12104
+Working       3942
+Sleeping      2486
+Name: count, dtype: int64
+
+hh103_processed.csv
+label
+Away        39478
+Kitchen     21923
+Other       20761
+Hygiene     18571
+Relaxing     5667
+Sleeping     5661
+Working       413
+Name: count, dtype: int64
+
+hh104_processed.csv
+label
+Away        198175
+Other        59379
+Kitchen      29566
+Relaxing     16685
+Hygiene      15805
+Sleeping     13020
+Working      12070
+Name: count, dtype: int64
+
+hh105_processed.csv
+label
+Away        88099
+Other       28236
+Kitchen     16287
+Hygiene      9829
+Relaxing     2056
+Working      1740
+Sleeping      828
+Name: count, dtype: int64
+
+hh106_processed.csv
+label
+Away        82260
+Other       55305
+Kitchen     28042
+Relaxing    14705
+Working     14411
+Hygiene      6430
+Sleeping     1393
+Name: count, dtype: int64
+
+hh107_processed.csv
+label
+Other       150647
+Away         26050
+Kitchen      16366
+Relaxing      6057
+Hygiene       2029
+Working       1377
+Sleeping       773
+Name: count, dtype: int64
+
+hh108_processed.csv
+label
+Other       141661
+Kitchen      57884
+Relaxing     28024
+Away         25635
+Hygiene      18121
+Working       7329
+Sleeping      7141
+Name: count, dtype: int64
+
+hh109_processed.csv
+label
+Other       164519
+Kitchen      76939
+Away         55183
+Hygiene      53959
+Working      25837
+Relaxing     17302
+Sleeping      5607
+Name: count, dtype: int64
+
+hh110_processed.csv
+label
+Other       31951
+Relaxing    20564
+Hygiene     16838
+Away        12373
+Kitchen      7213
+Working      5416
+Sleeping     4412
+Name: count, dtype: int64
+
+hh113_processed.csv
+label
+Hygiene     616885
+Other       598303
+Kitchen     434293
+Relaxing    265588
+Working     216206
+Away         99227
+Sleeping     51740
+Name: count, dtype: int64
+
+hh114_processed.csv
+label
+Other       40958
+Kitchen     37087
+Away        30617
+Hygiene     10114
+Relaxing     9323
+Sleeping     4088
+Working      3240
+Name: count, dtype: int64
+
+hh116_processed.csv
+label
+Relaxing    151028
+Hygiene     104062
+Kitchen      51267
+Away         49060
+Other        29538
+Sleeping      3055
+Working        616
+Name: count, dtype: int64
+
+hh117_processed.csv
+label
+Relaxing    262098
+Other       209337
+Away        129827
+Kitchen      90664
+Hygiene      65149
+Working      11376
+Sleeping      9640
+Name: count, dtype: int64
+
+hh120_processed.csv
+label
+Relaxing    59929
+Other       57393
+Hygiene     50902
+Working     16051
+Kitchen     14709
+Away        13395
+Sleeping     7002
+Name: count, dtype: int64
+
+hh121_processed.csv
+label
+Other       45524
+Away        43606
+Kitchen     15654
+Hygiene     13379
+Relaxing     1977
+Working      1975
+Sleeping      533
+Name: count, dtype: int64
+
+hh122_processed.csv
+label
+Other       44860
+Kitchen     30036
+Relaxing    20378
+Hygiene     14576
+Away        11188
+Working      4617
+Sleeping     4281
+Name: count, dtype: int64
+
+hh123_processed.csv
+label
+Kitchen     38106
+Other       21872
+Relaxing    17148
+Hygiene     16807
+Away         9009
+Sleeping     3826
+Working        68
+Name: count, dtype: int64
+
+hh124_processed.csv
+label
+Relaxing    5498
+Other       2453
+Sleeping    1790
+Hygiene     1731
+Away        1532
+Kitchen      284
+Working       86
+Name: count, dtype: int64
+
+hh125_processed.csv
+label
+Kitchen     69912
+Other       63036
+Hygiene     37705
+Away        20913
+Relaxing    17654
+Working      3878
+Sleeping     3130
+Name: count, dtype: int64
+
+hh126_processed.csv
+label
+Away        107926
+Other         2272
+Kitchen        730
+Hygiene        649
+Relaxing       181
+Working         32
+Sleeping        11
+Name: count, dtype: int64
+
+hh127_processed.csv
+label
+Away        50233
+Hygiene       294
+Other         241
+Relaxing       75
+Name: count, dtype: int64
+
+hh128_processed.csv
+label
+Away        395913
+Hygiene       2646
+Kitchen       1387
+Relaxing      1270
+Other         1157
+Working        104
+Sleeping        93
+Name: count, dtype: int64
+
+hh129_processed.csv
+label
+Other       68205
+Kitchen     36233
+Away        35793
+Hygiene      9799
+Relaxing     7944
+Sleeping     2638
+Working        66
+Name: count, dtype: int64
+
+hh130_processed.csv
+label
+Relaxing    45582
+Other       39357
+Hygiene     18711
+Sleeping    10306
+Away         3620
+Working      2808
+Kitchen      1214
+Name: count, dtype: int64
+
+mn50_processed.csv
+label
+Away        48440
+Other       17723
+Kitchen     13821
+Hygiene      8253
+Relaxing     4562
+Working      4427
+Sleeping     2702
+Name: count, dtype: int64
+
+mn51_processed.csv
+label
+Away        49493
+Relaxing    44416
+Other       42022
+Kitchen     28189
+Sleeping     9755
+Hygiene      1646
+Name: count, dtype: int64
+
+mn57_processed.csv
+label
+Away        71339
+Hygiene     70532
+Other       50294
+Relaxing    32948
+Kitchen     26476
+Sleeping     4771
+Name: count, dtype: int64
+
+mn61_processed.csv
+label
+Away        103946
+Other        28937
+Hygiene      16324
+Kitchen      10773
+Working       9862
+Relaxing      3722
+Sleeping       405
+Name: count, dtype: int64
+
+mn71_processed.csv
+label
+Away        72380
+Other       31175
+Kitchen     11854
+Hygiene      9467
+Relaxing     3836
+Working      2416
+Sleeping     1570
+Name: count, dtype: int64
+
+mn77_processed.csv
+label
+Kitchen     68001
+Other       58434
+Hygiene     38530
+Away        30212
+Relaxing    26477
+Working      6261
+Sleeping     4418
+Name: count, dtype: int64
+
+mn82_processed.csv
+label
+Away        28321
+Other       13748
+Hygiene     10649
+Relaxing     4094
+Kitchen      2902
+Sleeping     2850
+Working       296
+Name: count, dtype: int64
+
+mn83_processed.csv
+label
+Away        160815
+Other       107892
+Kitchen      46170
+Relaxing     38189
+Hygiene      20350
+Sleeping     10122
+Working        114
+Name: count, dtype: int64
+
+rw101_processed.csv
+label
+Other       34412
+Away        22894
+Hygiene     14733
+Relaxing    14420
+Sleeping     9084
+Working      6881
+Kitchen      6438
+Name: count, dtype: int64
+
+rw103_processed.csv
+label
+Other       49099
+Away        41844
+Kitchen     26860
+Hygiene     16349
+Relaxing    13250
+Sleeping     4057
+Working      2831
+Name: count, dtype: int64
+
+rw104_processed.csv
+label
+Away        109723
+Other        37589
+Hygiene      30277
+Kitchen      29744
+Relaxing     16423
+Working       2642
+Sleeping      1829
+Name: count, dtype: int64
+
+rw105_processed.csv
+label
+Kitchen     23800
+Other       21911
+Relaxing    18672
+Away        14823
+Hygiene     12769
+Working      4378
+Sleeping     1795
+Name: count, dtype: int64
+
+rw106_processed.csv
+label
+Away        63096
+Other       21333
+Working     11988
+Kitchen      8030
+Hygiene      5527
+Relaxing     4031
+Sleeping      370
+Name: count, dtype: int64
+
+rw107_processed.csv
+label
+Away        39374
+Other       18356
+Working     14674
+Hygiene      9362
+Sleeping     3243
+Relaxing     2900
+Kitchen      1209
+Name: count, dtype: int64
+
+rw110_processed.csv
+label
+Away        112831
+Other        32660
+Relaxing      8432
+Kitchen       7674
+Sleeping      6764
+Hygiene       2080
+Working       2048
+Name: count, dtype: int64
+
+tm001_processed.csv
+label
+Hygiene     79584
+Away        43803
+Other       38037
+Sleeping    29889
+Kitchen     25134
+Working     23808
+Relaxing     7925
+Name: count, dtype: int64
+
+tm002_processed.csv
+label
+Away        351763
+Other       165105
+Hygiene     144212
+Kitchen      93588
+Relaxing     22375
+Working      19063
+Sleeping     10873
+Name: count, dtype: int64
+
+tm003_processed.csv
+label
+Hygiene     101582
+Away         42681
+Other        29957
+Kitchen      19719
+Sleeping      6511
+Working       5208
+Relaxing      3437
+Name: count, dtype: int64
+
+tm005_processed.csv
+label
+Other       84416
+Hygiene     57779
+Away        49313
+Working     24043
+Relaxing    23421
+Kitchen     18571
+Sleeping    15291
+Name: count, dtype: int64
+
+tm006_processed.csv
+label
+Away        81172
+Other       58925
+Hygiene     39982
+Kitchen     15654
+Relaxing     9531
+Working      9496
+Sleeping     7394
+Name: count, dtype: int64
+
+tm007_processed.csv
+label
+Other       30572
+Hygiene     21463
+Away        12079
+Relaxing     9590
+Sleeping     5906
+Kitchen      3464
+Working      1355
+Name: count, dtype: int64
+
+tm008_processed.csv
+label
+Away        64191
+Other       30852
+Relaxing    21698
+Hygiene     15172
+Kitchen     12788
+Sleeping    11263
+Working       919
+Name: count, dtype: int64
+
+tm009_processed.csv
+label
+Relaxing    101754
+Hygiene      59650
+Away         21692
+Other        11466
+Sleeping      8399
+Working       2727
+Kitchen       1862
+Name: count, dtype: int64
+
+tm010_processed.csv
+label
+Away        192351
+Relaxing     68140
+Hygiene      58958
+Working      29373
+Other        27516
+Kitchen       8415
+Sleeping      6599
+Name: count, dtype: int64
+
+tm011_processed.csv
+label
+Away        388538
+Kitchen      69067
+Other        49577
+Hygiene      43690
+Working       9115
+Relaxing      8909
+Sleeping      2139
+Name: count, dtype: int64
+
+tm013_processed.csv
+label
+Away        161276
+Relaxing     64324
+Hygiene      45057
+Other        11486
+Sleeping      9179
+Kitchen       4587
+Name: count, dtype: int64
+
+tm014_processed.csv
+label
+Hygiene     50484
+Other       33937
+Away        27788
+Relaxing    25375
+Kitchen     14552
+Sleeping     8769
+Working      3957
+Name: count, dtype: int64
+
+tm015_processed.csv
+label
+Away        72616
+Other       52068
+Hygiene     15683
+Working     10672
+Sleeping     6025
+Relaxing     3372
+Name: count, dtype: int64
+
+tm016_processed.csv
+label
+Away        32769
+Other       25012
+Kitchen      7410
+Hygiene      5016
+Relaxing     4077
+Sleeping     1127
+Working        26
+Name: count, dtype: int64
+
+tm017_processed.csv
+label
+Away        40360
+Other       35423
+Kitchen     15996
+Hygiene      6917
+Working      1348
+Relaxing     1151
+Sleeping      142
+Name: count, dtype: int64
+
+tm018_processed.csv
+label
+Hygiene     56291
+Other       34434
+Relaxing    17017
+Away        14812
+Kitchen     11847
+Sleeping     7738
+Name: count, dtype: int64
+
+tm019_processed.csv
+label
+Away        54537
+Other       15607
+Hygiene     14755
+Relaxing     8453
+Kitchen      7554
+Sleeping     7244
+Working        61
+Name: count, dtype: int64
+
+tm020_processed.csv
+label
+Other       42354
+Away        31631
+Hygiene     31058
+Kitchen     28863
+Relaxing    15974
+Working      8224
+Sleeping     5996
+Name: count, dtype: int64
+
+tm021_processed.csv
+label
+Hygiene     70137
+Other       44669
+Away        28844
+Relaxing    18002
+Sleeping    16156
+Kitchen      8944
+Working      1528
+Name: count, dtype: int64
+
+tm022_processed.csv
+label
+Other       119717
+Away         48423
+Hygiene      43898
+Relaxing     43154
+Kitchen      29328
+Sleeping     11832
+Working       8120
+Name: count, dtype: int64
+
+tm026_processed.csv
+label
+Kitchen     98772
+Other       69801
+Away        38937
+Hygiene     32185
+Relaxing    15110
+Sleeping     8298
+Working      7643
+Name: count, dtype: int64
+
+tm029_processed.csv
+label
+Away        80216
+Other       44295
+Hygiene     24110
+Kitchen      8944
+Relaxing     8766
+Working      1364
+Sleeping     1282
+Name: count, dtype: int64
+
+tm035_processed.csv
+label
+Away        63664
+Other       38736
+Kitchen     33985
+Hygiene     22148
+Relaxing    11000
+Sleeping     2537
+Working      2509
+Name: count, dtype: int64
+
+tm037_processed.csv
+label
+Kitchen     41384
+Relaxing    38024
+Away        23367
+Other       19278
+Hygiene     11347
+Sleeping    11295
+Working       286
+Name: count, dtype: int64
+
+tm038_processed.csv
+label
+Away        178379
+Other       145783
+Kitchen      69044
+Hygiene      17618
+Relaxing     10357
+Sleeping      6752
+Working         90
+Name: count, dtype: int64
