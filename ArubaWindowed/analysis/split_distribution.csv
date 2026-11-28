@@ -1,0 +1,4 @@
+split,Other,Sleeping,Working,Away,Kitchen,Relaxing,Hygiene
+train,0.88,30.95,4.19,36.08,6.13,14.31,7.47
+val,0.86,27.08,4.15,42.49,5.87,11.64,7.91
+test,0.8,24.66,4.43,45.66,5.41,11.87,7.16
