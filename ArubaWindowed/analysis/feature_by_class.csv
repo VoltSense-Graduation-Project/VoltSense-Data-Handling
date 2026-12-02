@@ -1,8 +1,8 @@
 label,meanEvents,medianMinutesSinceEvent,p90MinutesSinceEvent
-Other,11.57,0.24,31.69
-Sleeping,0.45,26.66,125.63
-Working,5.22,1.27,20.56
-Away,1.78,33.95,259.9
-Kitchen,11.64,0.27,12.42
-Relaxing,4.08,2.85,34.54
-Hygiene,11.45,0.21,7.97
+Other,13.27,0.17,29.05
+Sleeping,0.53,22.47,112.94
+Working,5.94,1.01,17.1
+Away,1.69,36.53,281.26
+Kitchen,12.07,0.25,11.53
+Relaxing,4.2,2.7,29.86
+Hygiene,12.3,0.16,4.83

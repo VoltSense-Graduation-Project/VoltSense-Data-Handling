@@ -1,8 +1,8 @@
 label,mean,median,mixedPct
-Other,0.929,1.0,7.12
-Sleeping,0.997,1.0,0.29
-Working,0.976,1.0,2.03
-Away,0.998,1.0,0.22
-Kitchen,0.958,1.0,3.48
-Relaxing,0.985,1.0,1.39
-Hygiene,0.954,1.0,4.06
+Other,0.919,1.0,8.19
+Sleeping,0.997,1.0,0.3
+Working,0.975,1.0,2.2
+Away,0.998,1.0,0.23
+Kitchen,0.957,1.0,3.63
+Relaxing,0.984,1.0,1.48
+Hygiene,0.949,1.0,4.47
