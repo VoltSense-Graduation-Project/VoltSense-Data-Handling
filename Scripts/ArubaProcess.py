@@ -12,14 +12,10 @@ outputPath = Path("../ArubaWindowed")
 
 outputPath.mkdir(parents=True, exist_ok=True)
 
-columns = ["date", "time", "sensor", "value", "rawLabel"]
-
 groups = ["hh", "mn", "rw", "tm"]      # file prefixes to process
 maxFiles = None                        # e.g. 3 for a quick test run
 
 windowSec = 60                         # window length in seconds
-maxFillMinutes = 60                    # unlabeled gaps up to this length take the previous class,
-                                       # longer gaps are dropped
 minCoverage = 0.5                      # drop edge windows covered less than this by events
 maxSinceEventMinutes = 1440            # cap for minutesSinceLastEvent
 
@@ -36,9 +32,30 @@ labelIds = {
     "Hygiene": 6
 }
 
+# Gap fill caps (minutes). An unlabeled gap takes the class that came right before it,
+# but only for this long. After that the gap windows are dropped.
+# Away itself has NO length limit: it is a state that lasts from Leave_Home until Enter_Home,
+# however many days that is. This cap only applies to unlabeled time right AFTER an Away
+# window, which is the person already being back home, so it must stay small.
+gapCapMinutes = {
+    "Away": 5,
+    "Sleeping": 90,
+    "Kitchen": 30,
+    "Working": 50,
+    "Relaxing": 70,
+    "Hygiene": 20,
+    "Other": 5,
+}
+
 idToLabel = {i: name for name, i in labelIds.items()}
 nClasses = len(labelIds)
 awayId = labelIds["Away"]
+
+# Cap per class id, in windows (None = unlimited)
+capWindows = {
+    labelIds[name]: (None if minutes is None else max(1, int(minutes * 60 / windowSec)))
+    for name, minutes in gapCapMinutes.items()
+}
 
 GAP = -1                               # code for "no label" at event level
 
@@ -118,10 +135,29 @@ def parseRawLabel(rawLabel):
     return match.group("activity"), match.group("marker")
 
 
-# %% Step 1: Load Events
+# %% Step 1: Load Events (handles rows with more than one label)
 def loadEvents(filePath):
+    """
+    A row is: date, time, sensor, value, label1, label2, ...
+    Some rows carry two labels (e.g. one activity ends while another begins),
+    which breaks pd.read_csv with 5 columns, so the file is read line by line.
+    """
 
-    df = pd.read_csv(filePath, header=None, names=columns)
+    rows = []
+
+    with open(filePath, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            parts = [p.strip() for p in line.strip().split(",")]
+
+            if len(parts) < 3:
+                continue
+
+            value = parts[3] if len(parts) > 3 else None
+            labels = [p for p in parts[4:] if p]
+
+            rows.append((parts[0], parts[1], parts[2], value, labels))
+
+    df = pd.DataFrame(rows, columns=["date", "time", "sensor", "value", "labels"])
 
     df["timestamp"] = pd.to_datetime(
         df["date"].astype(str) + " " + df["time"].astype(str),
@@ -140,9 +176,8 @@ def buildEventLabels(df):
     One class code per sensor event.
     Priority: Away state -> active activity -> GAP.
     A plain label (no begin/end) stays active until the next labeled row.
+    A row can hold several labels; all of them are applied in order.
     """
-
-    parsed = [parseRawLabel(raw) for raw in df["rawLabel"]]
 
     activeActivities = []
     plainActivity = None
@@ -150,9 +185,14 @@ def buildEventLabels(df):
 
     codes = np.empty(len(df), dtype=np.int8)
 
-    for i, (activity, marker) in enumerate(parsed):
+    for i, labels in enumerate(df["labels"]):
 
-        if activity is not None:
+        for rawLabel in labels:
+
+            activity, marker = parseRawLabel(rawLabel)
+
+            if activity is None:
+                continue
 
             # Away state
             if activity in leaveActivities and marker in (None, "begin"):
@@ -221,7 +261,42 @@ def getWindowDurations(relSec, codes, nWindows):
     return perClass
 
 
-# %% Step 4: Window Features
+# %% Step 4: Gap Filling with Per-Class Caps
+def fillGaps(labelValues, edgeWindow):
+    """
+    labelValues: float array, NaN where a window has no label.
+    A gap window takes the class of the last labeled window, as long as the gap
+    so far is within that class's cap. Edge windows are never filled.
+    Returns the filled array (NaN = still unlabeled -> dropped).
+    """
+
+    final = np.full(len(labelValues), np.nan)
+
+    lastClass = None
+    sinceLast = 0
+
+    for i, value in enumerate(labelValues):
+
+        if not np.isnan(value):
+            final[i] = value
+            lastClass = int(value)
+            sinceLast = 0
+            continue
+
+        sinceLast += 1
+
+        if edgeWindow[i] or lastClass is None:
+            continue
+
+        limit = capWindows[lastClass]
+
+        if limit is None or sinceLast <= limit:
+            final[i] = lastClass
+
+    return final
+
+
+# %% Step 5: Window Features
 def buildFeatures(df, start, nWindows):
     """
     Per sensor:   <sensor>_state  last known value at the end of the window
@@ -293,7 +368,7 @@ def buildFeatures(df, start, nWindows):
     return features
 
 
-# %% Step 5: Process One File
+# %% Step 6: Process One File
 def processFile(filePath):
 
     df = loadEvents(filePath)
@@ -322,21 +397,17 @@ def processFile(filePath):
 
     edgeWindow = covered < minCoverage * windowSec     # partial first/last windows
 
-    label = pd.Series(
-        np.where(majority == nClasses, np.nan, majority).astype(float)
-    )
-    label[edgeWindow] = np.nan
+    labelValues = np.where(majority == nClasses, np.nan, majority).astype(float)
+    labelValues[edgeWindow] = np.nan
 
-    # Gap handling: short gaps take the previous class, long ones are dropped
-    wasGap = label.isna() & ~edgeWindow
+    # Gap handling: per-class caps, longer gaps are dropped
+    wasGap = np.isnan(labelValues) & ~edgeWindow
 
-    fillLimit = max(1, int(maxFillMinutes * 60 / windowSec))
-    final = label.ffill(limit=fillLimit)
-    final[edgeWindow] = np.nan
+    final = fillGaps(labelValues, edgeWindow)
 
-    gapFilled = wasGap & final.notna()
-    gapDropped = wasGap & final.isna()
-    keep = final.notna().to_numpy()
+    gapFilled = wasGap & ~np.isnan(final)
+    gapDropped = wasGap & np.isnan(final)
+    keep = ~np.isnan(final)
 
     # Features
     features = buildFeatures(df, start, nWindows)
@@ -352,7 +423,7 @@ def processFile(filePath):
         "timestamp": startTimes,
         "labelId": final,
         "labelShare": labelShare.round(3),
-        "gapFilled": gapFilled.astype(int).to_numpy(),
+        "gapFilled": gapFilled.astype(int),
         "hour_sin": np.sin(2 * np.pi * hour / 24),
         "hour_cos": np.cos(2 * np.pi * hour / 24),
         "dow_sin": np.sin(2 * np.pi * dayOfWeek / 7),
@@ -383,6 +454,7 @@ def processFile(filePath):
     info = {
         "file": filePath.stem,
         "events": len(df),
+        "multiLabelRows": int((df["labels"].str.len() > 1).sum()),
         "sensors": int(sum(c.endswith("_state") for c in out.columns)),
         "windowsTotal": nWindows,
         "edgeDropped": int(edgeWindow.sum()),
@@ -408,7 +480,7 @@ if maxFiles:
     files = files[:maxFiles]
 
 print(f"Files to process: {len(files)}")
-print(f"Window: {windowSec}s | fill gaps up to {maxFillMinutes} min, drop longer ones\n")
+print(f"Window: {windowSec}s | gap fill caps (min): {gapCapMinutes}\n")
 
 summary = []
 
@@ -449,6 +521,9 @@ print("\n" + "=" * 70)
 print("Processing summary")
 print("=" * 70)
 print(summaryDf.to_string(index=False))
+
+failed = summaryDf[summaryDf["note"].astype(str).str.startswith("error")]
+print(f"\nFiles that failed: {len(failed)}")
 
 if unknownActivities:
     print(f"\nActivities not in the mapping (treated as Other): {sorted(unknownActivities)}")
